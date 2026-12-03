@@ -1,4 +1,4 @@
-# Harlem Renaissance
+ Harlem Renaissance
 
 https://github.com/Mjfam07/Marcus_Smith.git
 
@@ -73,5 +73,5 @@ Add character animations, sound effects, and visual improvements.
 Implement a finish line and winning screen.
 
 Test the game, fix bugs, and upload the completed project to GitHub.
-    
+
 
