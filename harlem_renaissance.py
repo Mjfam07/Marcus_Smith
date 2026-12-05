@@ -36,6 +36,7 @@ coins = [
 ]
 score = 0 
 font = pygame.font.SysFont("Arial", 32)
+win_font = pygame.font.SysFont("Arial", 64)
 # create your obstacles
 obstacles = [
         pygame.Rect(300, 510, 60, 40),
@@ -43,7 +44,7 @@ obstacles = [
   ]
 finish_line = pygame.Rect(700, 150, 20, 100)
 
-
+game_won = False
 
     
 
@@ -96,6 +97,10 @@ while running:
          vertical_velocity = 0
          on_ground = False
          print("Player respawned!")
+    
+    if player.colliderect(finish_line) and not game_won:
+        game_won = True
+  
 
 
     # ground collision
@@ -135,6 +140,10 @@ while running:
     for obstacle in obstacles:
         pygame.draw.rect(screen, 'red', obstacle)
     pygame.draw.rect(screen, 'cyan', finish_line)
+    # Display victory message
+    if game_won:
+        win_text = win_font.render("YOU WIN!", True, 'green')
+        screen.blit(win_text, (250, 250))
     # Refresh the screen
     pygame.display.flip()
 
