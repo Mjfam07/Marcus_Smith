@@ -52,7 +52,7 @@ game_won = False
 
 # 6. Game loop
 while running:
-
+ if not game_won:
     # Handle events
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -97,7 +97,7 @@ while running:
          vertical_velocity = 0
          on_ground = False
          print("Player respawned!")
-    
+    # finish line programming
     if player.colliderect(finish_line) and not game_won:
         game_won = True
   
