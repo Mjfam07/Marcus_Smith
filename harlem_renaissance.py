@@ -29,6 +29,7 @@ platforms = [
 
 coins = [
     pygame.Rect(225, 410, 20, 20),
+    pygame.Rect(300, 410, 20, 20),
     pygame.Rect(425, 310, 20, 20),
     pygame.Rect(625, 210, 20, 20)
     
@@ -40,6 +41,8 @@ obstacles = [
         pygame.Rect(300, 510, 60, 40),
         pygame.Rect(500, 510, 60, 40)
   ]
+finish_line = pygame.Rect(700, 150, 20, 100)
+
 
 
     
@@ -84,6 +87,15 @@ while running:
             coins.remove(coin)
             score += 1
             print(f"Score: {score}")
+    # respawn function
+    # Obstacle collision and respawning
+    for obstacle in obstacles:
+        if player.colliderect(obstacle):
+         player.x = 100
+         player.y = 400
+         vertical_velocity = 0
+         on_ground = False
+         print("Player respawned!")
 
 
     # ground collision
@@ -120,7 +132,9 @@ while running:
         pygame.draw.circle(screen, 'yellow', coin.center, 10)
     score_text = font.render(f"Score: {score}", True, "white")
     screen.blit(score_text, (10,10))
-
+    for obstacle in obstacles:
+        pygame.draw.rect(screen, 'red', obstacle)
+    pygame.draw.rect(screen, 'cyan', finish_line)
     # Refresh the screen
     pygame.display.flip()
 
