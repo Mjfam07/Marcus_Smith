@@ -50,8 +50,25 @@ game_won = False
 idle_sheet = pygame.image.load("assets/sprites/IDLE.png").convert_alpha()
 sheet_width = idle_sheet.get_width()
 sheet_height = idle_sheet.get_height()
-print(f"Sheet Width:{sheet_width}")
-print(f"Sheet Height:{sheet_height}")
+
+frame_count = 10
+frame_width = sheet_width // frame_count
+frame_height = sheet_height
+
+idle_frames = []
+
+for frames in range(frame_count):
+    x = frames * frame_width
+
+    frame = idle_sheet.subsurface((x, 0, frame_width, frame_height))
+
+    frame = pygame.transform.scale(frame, (frame_width * 2, frame_height * 2))
+
+    idle_frames.append(frame)
+
+
+
+
 # 6. Game loop
 while running:
  
