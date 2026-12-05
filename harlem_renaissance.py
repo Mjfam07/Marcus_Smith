@@ -47,81 +47,81 @@ finish_line = pygame.Rect(700, 150, 20, 100)
 game_won = False
 
     
-
+pygame.image.load("assets/sprites/IDLE.png").convert_alpha()
 
 
 # 6. Game loop
 while running:
- if not game_won:
+ 
     # Handle events
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-
+ 
     keys = pygame.key.get_pressed()
+    if not game_won:
+        if keys[pygame.K_RIGHT]:
+            player.x += speed 
 
-    if keys[pygame.K_RIGHT]:
-        player.x += speed 
-
-    if keys[pygame.K_LEFT]:
-        player.x -= speed
+        if keys[pygame.K_LEFT]:
+            player.x -= speed
 
     # Jumping
-    if keys[pygame.K_SPACE] and on_ground:
-        vertical_velocity = jump_strength
-        on_ground = False 
+        if keys[pygame.K_SPACE] and on_ground:
+            vertical_velocity = jump_strength
+            on_ground = False 
 
-    on_ground = False
+        on_ground = False
     # gravity
-    previous_bottom = player.bottom
-    vertical_velocity += gravity
-    player.y += vertical_velocity
+        previous_bottom = player.bottom
+        vertical_velocity += gravity
+        player.y += vertical_velocity
 
-    for platform in platforms:
-        if player.colliderect(platform) and vertical_velocity > 0 and previous_bottom <= platform.top:
+        for platform in platforms:
+         if player.colliderect(platform) and vertical_velocity > 0 and previous_bottom <= platform.top:
             player.bottom = platform.top
             vertical_velocity = 0
             on_ground = True
     # Collection Function
-    for coin in coins[:]:
-        if player.colliderect(coin):
-            coins.remove(coin)
-            score += 1
-            print(f"Score: {score}")
+        for coin in coins[:]:
+            if player.colliderect(coin):
+                coins.remove(coin)
+                score += 1
+                print(f"Score: {score}")
     # respawn function
     # Obstacle collision and respawning
-    for obstacle in obstacles:
-        if player.colliderect(obstacle):
-         player.x = 100
-         player.y = 400
-         vertical_velocity = 0
-         on_ground = False
-         print("Player respawned!")
+        for obstacle in obstacles:
+         if player.colliderect(obstacle):
+            player.x = 100
+            player.y = 400
+            vertical_velocity = 0
+            on_ground = False
+            print("Player respawned!")
     # finish line programming
-    if player.colliderect(finish_line) and not game_won:
-        game_won = True
+        if player.colliderect(finish_line) and not game_won:
+            game_won = True
   
 
 
     # ground collision
-    if player.bottom >= ground.top:
-        player.bottom = ground.top
-        vertical_velocity = 0
-        on_ground = True
+        if player.bottom >= ground.top:
+            player.bottom = ground.top
+            vertical_velocity = 0
+            on_ground = True
 
 
 
-    if player.x < 0:
-        player.x = 0
+        if player.x < 0:
+            player.x = 0
 
-    if player.right > width:
-        player.right = width
+        if player.right > width:
+            player.right = width
 
-    if player.top < 0:
-        player.top = 0
+        if player.top < 0:
+            player.top = 0
 
-    if player.bottom > height:
-        player.bottom = height
+        if player.bottom > height:
+            player.bottom = height
 
 
     # Update game logic
