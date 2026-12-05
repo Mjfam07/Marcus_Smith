@@ -26,6 +26,11 @@ platforms = [
     pygame.Rect(600, 250, 150, 20)
 ]
 
+coins = [
+    
+]
+
+
 # 6. Game loop
 while running:
 
