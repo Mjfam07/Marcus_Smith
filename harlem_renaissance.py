@@ -47,9 +47,11 @@ finish_line = pygame.Rect(700, 150, 20, 100)
 game_won = False
 
     
-pygame.image.load("assets/sprites/IDLE.png").convert_alpha()
-
-
+idle_sheet = pygame.image.load("assets/sprites/IDLE.png").convert_alpha()
+sheet_width = idle_sheet.get_width()
+sheet_height = idle_sheet.get_height()
+print(f"Sheet Width:{sheet_width}")
+print(f"Sheet Height:{sheet_height}")
 # 6. Game loop
 while running:
  
