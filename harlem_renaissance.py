@@ -133,9 +133,10 @@ while running:
     if not game_won:
         if keys[pygame.K_RIGHT]:
             player.x += speed 
-            
+            facing_right = True
         if keys[pygame.K_LEFT]:
             player.x -= speed
+            facing_right = False
 
     # Jumping
         if keys[pygame.K_SPACE] and on_ground:
@@ -201,7 +202,9 @@ while running:
     screen.fill('Black')
     pygame.draw.rect(screen, GREEN, ground)
     image = active_frames[current_frame]
-    
+    # Directional flipping
+    if facing_right == False:
+        image = pygame.transform.flip(image, True, False)
 
     bounds = image.get_bounding_rect()
 
