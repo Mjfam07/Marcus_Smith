@@ -26,9 +26,15 @@ platforms = [
     pygame.Rect(600, 250, 150, 20)
 ]
 
+
 coins = [
+    pygame.Rect(225, 410, 20, 20),
+    pygame.Rect(425, 310, 20, 20),
+    pygame.Rect(625, 210, 20, 20)
     
 ]
+    
+
 
 
 # 6. Game loop
@@ -64,6 +70,11 @@ while running:
             vertical_velocity = 0
             on_ground = True
 
+    for coin in coins[:]:
+        if player.colliderect(coin):
+            coins.remove(coin)
+
+
     # ground collision
     if player.bottom >= ground.top:
         player.bottom = ground.top
@@ -94,6 +105,8 @@ while running:
     
     for platform in platforms:
         pygame.draw.rect(screen, 'gray', platform)
+    for coin in coins:
+        pygame.draw.circle(screen, 'yellow', coin.center, 10)
 
     # Refresh the screen
     pygame.display.flip()
