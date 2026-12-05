@@ -1,0 +1,100 @@
+import pygame
+
+pygame.init()
+
+width = 800
+height = 600
+
+screen = pygame.display.set_mode((width, height))
+pygame.display.set_caption("Harlem Renaissance")
+
+clock = pygame.time.Clock()
+
+# 5. Game variables
+running = True
+player = pygame.Rect(100, 400, 50, 80)
+speed = 5 
+ground = pygame.Rect(0, 550, 800, 50)
+GREEN = (0, 255, 0)
+gravity = 0.5
+vertical_velocity = 0
+jump_strength = -12
+on_ground = False
+platforms = [
+    pygame.Rect(200, 450, 150, 20),
+    pygame.Rect(400, 350, 150, 20),
+    pygame.Rect(600, 250, 150, 20)
+]
+
+# 6. Game loop
+while running:
+
+    # Handle events
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    keys = pygame.key.get_pressed()
+
+    if keys[pygame.K_RIGHT]:
+        player.x += speed 
+
+    if keys[pygame.K_LEFT]:
+        player.x -= speed
+
+    # Jumping
+    if keys[pygame.K_SPACE] and on_ground:
+        vertical_velocity = jump_strength
+        on_ground = False 
+
+    on_ground = False
+    # gravity
+    previous_bottom = player.bottom
+    vertical_velocity += gravity
+    player.y += vertical_velocity
+
+    for platform in platforms:
+        if player.colliderect(platform) and vertical_velocity > 0 and previous_bottom <= platform.top:
+            player.bottom = platform.top
+            vertical_velocity = 0
+            on_ground = True
+
+    # ground collision
+    if player.bottom >= ground.top:
+        player.bottom = ground.top
+        vertical_velocity = 0
+        on_ground = True
+
+
+
+    if player.x < 0:
+        player.x = 0
+
+    if player.right > width:
+        player.right = width
+
+    if player.top < 0:
+        player.top = 0
+
+    if player.bottom > height:
+        player.bottom = height
+
+
+    # Update game logic
+
+    # Draw everything
+    screen.fill('Black')
+    pygame.draw.rect(screen, GREEN, ground)
+    pygame.draw.rect(screen,('blue'), player)
+    
+    for platform in platforms:
+        pygame.draw.rect(screen, 'gray', platform)
+
+    # Refresh the screen
+    pygame.display.flip()
+
+    # Limit frame rate
+    clock.tick(60)
+
+# 7. Close the game
+pygame.quit()
