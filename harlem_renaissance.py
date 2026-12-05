@@ -33,6 +33,8 @@ coins = [
     pygame.Rect(625, 210, 20, 20)
     
 ]
+score = 0 
+font = pygame.font.SysFont("Arial", 32)
     
 
 
@@ -69,10 +71,12 @@ while running:
             player.bottom = platform.top
             vertical_velocity = 0
             on_ground = True
-
+    # Collection Function
     for coin in coins[:]:
         if player.colliderect(coin):
             coins.remove(coin)
+            score += 1
+            print(f"Score: {score}")
 
 
     # ground collision
@@ -107,6 +111,8 @@ while running:
         pygame.draw.rect(screen, 'gray', platform)
     for coin in coins:
         pygame.draw.circle(screen, 'yellow', coin.center, 10)
+    score_text = font.render(f"Score: {score}", True, "white")
+    screen.blit(score_text, (10,10))
 
     # Refresh the screen
     pygame.display.flip()
