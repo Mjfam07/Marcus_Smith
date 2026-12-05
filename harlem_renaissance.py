@@ -36,6 +36,12 @@ coins = [
 score = 0 
 font = pygame.font.SysFont("Arial", 32)
 # create your obstacles
+obstacles = [
+        pygame.Rect(300, 510, 60, 40),
+        pygame.Rect(500, 510, 60, 40)
+  ]
+
+
     
 
 
