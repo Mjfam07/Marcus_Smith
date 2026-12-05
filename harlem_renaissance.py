@@ -83,7 +83,15 @@ while running:
  
     keys = pygame.key.get_pressed()
 
-    
+    # update animation timer
+    animation_timer += animation_speed
+
+    if animation_timer >= 1:
+        current_frame += 1
+        animation_timer -= 1
+
+        if current_frame >= len(idle_frames):
+            current_frame = 0
     if not game_won:
         if keys[pygame.K_RIGHT]:
             player.x += speed 
@@ -154,7 +162,7 @@ while running:
     # Draw everything
     screen.fill('Black')
     pygame.draw.rect(screen, GREEN, ground)
-    screen.blit(idle_frames[0], (player.x, player.y))
+    screen.blit(idle_frames[current_frame], (player.x, player.y))
     
     for platform in platforms:
         pygame.draw.rect(screen, 'gray', platform)
