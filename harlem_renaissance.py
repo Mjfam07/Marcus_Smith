@@ -162,8 +162,14 @@ while running:
     # Draw everything
     screen.fill('Black')
     pygame.draw.rect(screen, GREEN, ground)
-    screen.blit(idle_frames[current_frame], (player.x, player.y))
-    
+    image = idle_frames[current_frame]
+    bounds = image.get_bounding_rect()
+
+    screen.blit(image, (
+    player.centerx - bounds.centerx,
+    player.bottom - bounds.bottom
+    ))
+
     for platform in platforms:
         pygame.draw.rect(screen, 'gray', platform)
     for coin in coins:
