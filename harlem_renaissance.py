@@ -65,7 +65,11 @@ for frames in range(frame_count):
     frame = pygame.transform.scale(frame, (frame_width * 2, frame_height * 2))
 
     idle_frames.append(frame)
+# animation variables
 
+current_frame = 0
+animation_speed = 0.15
+animation_timer = 0 
 
 
 
@@ -78,6 +82,8 @@ while running:
             running = False
  
     keys = pygame.key.get_pressed()
+
+    
     if not game_won:
         if keys[pygame.K_RIGHT]:
             player.x += speed 
@@ -148,7 +154,7 @@ while running:
     # Draw everything
     screen.fill('Black')
     pygame.draw.rect(screen, GREEN, ground)
-    pygame.draw.rect(screen,('blue'), player)
+    screen.blit(idle_frames[0], (player.x, player.y))
     
     for platform in platforms:
         pygame.draw.rect(screen, 'gray', platform)
