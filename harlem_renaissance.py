@@ -91,6 +91,7 @@ animation_speed = 0.15
 animation_timer = 0 
 
 active_frames = idle_frames
+previous_frames = idle_frames
 
 
 
@@ -104,6 +105,16 @@ while running:
  
     keys = pygame.key.get_pressed()
 
+    if keys[pygame.K_RIGHT] or keys[pygame.K_LEFT]:
+        active_frames = run_frames
+
+
+
+    else:
+        active_frames = idle_frames
+        
+    
+
     # update animation timer
     animation_timer += animation_speed
 
@@ -113,6 +124,8 @@ while running:
 
         if current_frame >= len(idle_frames):
             current_frame = 0
+
+
     if not game_won:
         if keys[pygame.K_RIGHT]:
             player.x += speed 
