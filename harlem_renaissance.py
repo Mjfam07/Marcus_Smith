@@ -93,7 +93,7 @@ animation_timer = 0
 active_frames = idle_frames
 previous_frames = idle_frames
 
-
+facing_right = True
 
 # 6. Game loop
 while running:
@@ -113,7 +113,11 @@ while running:
     else:
         active_frames = idle_frames
         
-    
+    if active_frames is not previous_frames:
+
+        current_frame = 0
+        animation_timer = 0
+        previous_frames = active_frames
 
     # update animation timer
     animation_timer += animation_speed
@@ -122,14 +126,14 @@ while running:
         current_frame += 1
         animation_timer -= 1
 
-        if current_frame >= len(idle_frames):
+        if current_frame >= len(active_frames):
             current_frame = 0
 
 
     if not game_won:
         if keys[pygame.K_RIGHT]:
             player.x += speed 
-
+            
         if keys[pygame.K_LEFT]:
             player.x -= speed
 
@@ -196,7 +200,9 @@ while running:
     # Draw everything
     screen.fill('Black')
     pygame.draw.rect(screen, GREEN, ground)
-    image = idle_frames[current_frame]
+    image = active_frames[current_frame]
+    
+
     bounds = image.get_bounding_rect()
 
     screen.blit(image, (
