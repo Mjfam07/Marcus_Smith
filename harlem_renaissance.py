@@ -46,10 +46,25 @@ finish_line = pygame.Rect(700, 150, 20, 100)
 
 game_won = False
 # RUNNING ANIMATION SEQUENCE
-run_sheet = pygame.image.load("assets/sprite/RUN.png").convert_alpha()
-run_width = run_sheet.get_width()
-run_height = run_sheet.get_height()
+run_sheet = pygame.image.load("assets/sprites/RUN.png").convert_alpha()
+run_sheetwidth = run_sheet.get_width()
+run_sheetheight = run_sheet.get_height()
 
+r_frame_count = 16
+r_frame_width = run_sheetwidth // r_frame_count
+r_frame_height = run_sheetheight
+
+run_frames = []
+
+for r_frames in range(r_frame_count):
+    x =  r_frames * r_frame_width
+    r_frame = run_sheet.subsurface((x, 0, r_frame_width, r_frame_height))
+
+    r_frame = pygame.transform.scale(r_frame, (r_frame_width *2, r_frame_height *2))
+
+    run_frames.append(r_frame)
+
+print(len(run_frames))
  # IDLE ANIMATION SEQUENCE   
 idle_sheet = pygame.image.load("assets/sprites/IDLE.png").convert_alpha()
 sheet_width = idle_sheet.get_width()
@@ -69,11 +84,13 @@ for frames in range(frame_count):
     frame = pygame.transform.scale(frame, (frame_width * 2, frame_height * 2))
 
     idle_frames.append(frame)
-# animation variables
+# idle animation variables
 
 current_frame = 0
 animation_speed = 0.15
 animation_timer = 0 
+
+active_frames = idle_frames
 
 
 
