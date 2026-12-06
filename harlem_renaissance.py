@@ -45,6 +45,9 @@ obstacles = [
 finish_line = pygame.Rect(700, 150, 20, 100)
 
 game_won = False
+
+#Background art
+
 # RUNNING ANIMATION SEQUENCE
 run_sheet = pygame.image.load("assets/sprites/RUN.png").convert_alpha()
 run_sheetwidth = run_sheet.get_width()
@@ -87,7 +90,7 @@ for frames in range(frame_count):
 # idle animation variables
 
 current_frame = 0
-animation_speed = 0.15
+animation_speed = 0.17
 animation_timer = 0 
 
 active_frames = idle_frames
