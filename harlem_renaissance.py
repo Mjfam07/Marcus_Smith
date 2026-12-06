@@ -47,7 +47,9 @@ finish_line = pygame.Rect(700, 150, 20, 100)
 game_won = False
 
 #Background art
+background_art = pygame.image.load("assets/backgrounds/images-3.png").convert_alpha()
 
+background_scale = pygame.transform.scale(background_art, (800, 600))
 # RUNNING ANIMATION SEQUENCE
 run_sheet = pygame.image.load("assets/sprites/RUN.png").convert_alpha()
 run_sheetwidth = run_sheet.get_width()
@@ -203,6 +205,7 @@ while running:
 
     # Draw everything
     screen.fill('Black')
+    screen.blit(background_scale, (0, 0))
     pygame.draw.rect(screen, GREEN, ground)
     image = active_frames[current_frame]
     # Directional flipping
