@@ -47,8 +47,17 @@ finish_line = pygame.Rect(700, 150, 20, 100)
 game_won = False
 
 #Background art
-background_art = pygame.image.load("assets/backgrounds/images-3.png").convert_alpha()
+spikes = pygame.image.load("assets/backgrounds/spikes.png").convert_alpha()
+spike_scale = pygame.transform.scale(spikes, (60, 40))
 
+
+platform_txt = pygame.image.load("assets/backgrounds/platform.png").convert_alpha()
+platform_scale = pygame.transform.scale(platform_txt, (150, 20))
+
+grass_txt = pygame.image.load("assets/backgrounds/ground.jpeg").convert_alpha()
+grass_scale = pygame.transform.scale(grass_txt, (800, 50))
+
+background_art = pygame.image.load("assets/backgrounds/images-3.png").convert_alpha()
 background_scale = pygame.transform.scale(background_art, (800, 600))
 # RUNNING ANIMATION SEQUENCE
 run_sheet = pygame.image.load("assets/sprites/RUN.png").convert_alpha()
@@ -204,9 +213,9 @@ while running:
     # Update game logic
 
     # Draw everything
-    screen.fill('Black')
     screen.blit(background_scale, (0, 0))
-    pygame.draw.rect(screen, GREEN, ground)
+    screen.blit(grass_scale, (0,550))
+
     image = active_frames[current_frame]
     # Directional flipping
     if facing_right == False:
@@ -220,13 +229,13 @@ while running:
     ))
 
     for platform in platforms:
-        pygame.draw.rect(screen, 'gray', platform)
+        screen.blit(platform_scale, (platform.x, platform.y))
     for coin in coins:
         pygame.draw.circle(screen, 'yellow', coin.center, 10)
     score_text = font.render(f"Score: {score}", True, "white")
     screen.blit(score_text, (10,10))
     for obstacle in obstacles:
-        pygame.draw.rect(screen, 'red', obstacle)
+        screen.blit(spike_scale, (obstacle.x, obstacle.y))
     pygame.draw.rect(screen, 'cyan', finish_line)
     # Display victory message
     if game_won:
